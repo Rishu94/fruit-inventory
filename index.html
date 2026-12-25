@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Fruitful — a simple, beautiful fruit inventory tracker.">
+  <meta name="theme-color" content="#123423">
+  <title>Fruitful — Fruit Inventory</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍊</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Fraunces:opsz,wght@9..144,600..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.3 2.3 4.7-4.8"/></symbol>
+    <symbol id="icon-alert" viewBox="0 0 24 24"><path d="M10.3 4.2 2.8 17.4A1.8 1.8 0 0 0 4.3 20h15.4a1.8 1.8 0 0 0 1.5-2.6L13.7 4.2a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4"/><path d="M12 16.5h.01"/></symbol>
+    <symbol id="icon-x-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9.5 9.5 5 5m0-5-5 5"/></symbol>
+    <symbol id="icon-basket" viewBox="0 0 24 24"><path d="m5 10 2.4 9h9.2L19 10"/><path d="M3.5 10h17"/><path d="m8 10 2-6m6 6-2-6"/><path d="M9.5 13.5v2m5-2v2"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2m-9 0 1 15h8l1-15"/><path d="M10 10v7m4-7v7"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="icon-undo" viewBox="0 0 24 24"><path d="M9 7 4 12l5 5"/><path d="M4 12h9a6 6 0 0 1 6 6v1"/></symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="icon-rotate" viewBox="0 0 24 24"><path d="M20 7v5h-5"/><path d="M19.3 12A7.5 7.5 0 1 1 17 6.4L20 9"/></symbol>
+  </svg>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <a class="brand" href="#" id="brandHome" aria-label="Fruitful home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none">
+          <rect width="40" height="40" rx="13" fill="#C9F26B"/>
+          <circle cx="20" cy="21" r="9.5" fill="#123423"/>
+          <path d="M20 11.5c.6-3.4 2.9-5.3 6.2-5.5-.4 3.2-2.5 5.2-6.2 5.5Z" fill="#123423"/>
+          <path d="M20 16v10M15 21h10" stroke="#C9F26B" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span>
+        <span class="brand-name">Fruitful</span>
+        <span class="brand-sub">Fresh inventory</span>
+      </span>
+    </a>
+
+    <nav class="nav-section" aria-label="Stock status">
+      <p class="nav-label">Workspace</p>
+      <button class="nav-item is-active" type="button" data-status="all">
+        <svg class="nav-icon"><use href="#icon-grid"></use></svg>
+        <span>All inventory</span>
+        <span class="nav-count" data-count-status="all">0</span>
+      </button>
+      <button class="nav-item" type="button" data-status="in">
+        <svg class="nav-icon"><use href="#icon-check"></use></svg>
+        <span>In stock</span>
+        <span class="nav-count" data-count-status="in">0</span>
+      </button>
+      <button class="nav-item" type="button" data-status="low">
+        <svg class="nav-icon"><use href="#icon-alert"></use></svg>
+        <span>Low stock</span>
+        <span class="nav-count" data-count-status="low">0</span>
+      </button>
+      <button class="nav-item" type="button" data-status="out">
+        <svg class="nav-icon"><use href="#icon-x-circle"></use></svg>
+        <span>Out of stock</span>
+        <span class="nav-count" data-count-status="out">0</span>
+      </button>
+    </nav>
+
+    <nav class="nav-section nav-categories" aria-label="Fruit categories">
+      <p class="nav-label">Categories</p>
+      <div id="categoryNav"></div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-tip">
+        <span class="tip-eyebrow">Fresh tip</span>
+        <p>Give low-stock fruit a quick look each morning, before the rush begins.</p>
+        <span class="tip-fruit" aria-hidden="true">🍋</span>
+      </div>
+      <div class="storage-card">
+        <span class="storage-icon"><svg><use href="#icon-lock"></use></svg></span>
+        <p><strong>Saved on this device</strong><span>Your inventory lives in this browser. No account needed.</span></p>
+      </div>
+      <button class="reset-link" type="button" id="resetDataBtn">
+        <svg><use href="#icon-rotate"></use></svg>
+        Reset sample data
+      </button>
+    </div>
+  </aside>
+
+  <div class="mobile-bar">
+    <button class="icon-btn mobile-menu-btn" type="button" id="menuBtn" aria-label="Open navigation" aria-expanded="false">
+      <svg><use href="#icon-menu"></use></svg>
+    </button>
+    <span class="mobile-brand"><span class="mobile-brand-dot">🍊</span>Fruitful</span>
+    <button class="icon-btn mobile-add-btn" type="button" data-open-add aria-label="Add fruit">
+      <svg><use href="#icon-plus"></use></svg>
+    </button>
+  </div>
+
+  <main class="main" id="main">
+    <header class="page-header">
+      <div class="page-heading">
+        <p class="eyebrow"><span class="eyebrow-dot"></span><span id="todayLabel">Today</span></p>
+        <h1>Keep your fruit stock <span class="accent">fresh.</span></h1>
+        <p class="lede">Track what's on the shelf, catch low stock early, and keep every crate accounted for.</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-secondary" type="button" id="exportBtn">
+          <svg><use href="#icon-download"></use></svg>
+          Export CSV
+        </button>
+        <button class="btn btn-primary" type="button" data-open-add>
+          <span class="btn-plus"><svg><use href="#icon-plus"></use></svg></span>
+          Add fruit
+        </button>
+      </div>
+    </header>
+
+    <section class="stats-grid" aria-label="Inventory overview">
+      <button class="stat-card is-active" type="button" data-status="all" aria-pressed="true">
+        <span class="stat-head">
+          <span class="stat-icon tone-forest"><svg><use href="#icon-basket"></use></svg></span>
+          <span class="stat-label">Total varieties</span>
+        </span>
+        <span class="stat-value" data-stat="all">0</span>
+        <span class="stat-note" data-stat-note="all">Across all categories</span>
+      </button>
+      <button class="stat-card" type="button" data-status="in" aria-pressed="false">
+        <span class="stat-head">
+          <span class="stat-icon tone-green"><svg><use href="#icon-check"></use></svg></span>
+          <span class="stat-label">In stock</span>
+        </span>
+        <span class="stat-value" data-stat="in">0</span>
+        <span class="stat-note" data-stat-note="in">Healthy levels</span>
+      </button>
+      <button class="stat-card" type="button" data-status="low" aria-pressed="false">
+        <span class="stat-head">
+          <span class="stat-icon tone-amber"><svg><use href="#icon-alert"></use></svg></span>
+          <span class="stat-label">Low stock</span>
+        </span>
+        <span class="stat-value" data-stat="low">0</span>
+        <span class="stat-note" data-stat-note="low">At or below threshold</span>
+      </button>
+      <button class="stat-card" type="button" data-status="out" aria-pressed="false">
+        <span class="stat-head">
+          <span class="stat-icon tone-red"><svg><use href="#icon-x-circle"></use></svg></span>
+          <span class="stat-label">Out of stock</span>
+        </span>
+        <span class="stat-value" data-stat="out">0</span>
+        <span class="stat-note" data-stat-note="out">Needs restocking</span>
+      </button>
+    </section>
+
+    <section class="inventory-panel" aria-labelledby="panelTitle">
+      <div class="panel-head">
+        <div>
+          <h2 id="panelTitle">Fruit inventory</h2>
+          <p class="panel-subtitle" id="panelSubtitle">Loading your fruit…</p>
+        </div>
+        <button class="text-btn" type="button" id="clearFiltersBtn" hidden>Clear filters</button>
+      </div>
+
+      <div class="toolbar">
+        <label class="search-field" for="searchInput">
+          <svg class="search-icon"><use href="#icon-search"></use></svg>
+          <input type="search" id="searchInput" placeholder="Search fruits, categories, notes…" autocomplete="off">
+          <button class="search-clear" type="button" id="clearSearchBtn" aria-label="Clear search" hidden>
+            <svg><use href="#icon-close"></use></svg>
+          </button>
+        </label>
+        <label class="sort-field" for="sortSelect">
+          <span>Sort by</span>
+          <select id="sortSelect">
+            <option value="name-asc">Name (A–Z)</option>
+            <option value="name-desc">Name (Z–A)</option>
+            <option value="qty-asc">Quantity (low to high)</option>
+            <option value="qty-desc">Quantity (high to low)</option>
+            <option value="updated-desc">Recently updated</option>
+          </select>
+          <svg class="select-chevron"><use href="#icon-chevron"></use></svg>
+        </label>
+      </div>
+
+      <div class="chip-row" id="categoryChips" role="group" aria-label="Filter by category"></div>
+
+      <div class="table-shell">
+        <div class="table-wrap" id="tableWrap">
+          <table class="inventory-table">
+            <thead>
+              <tr>
+                <th scope="col">Fruit</th>
+                <th scope="col">Category</th>
+                <th scope="col">Quantity</th>
+                <th scope="col">Stock status</th>
+                <th scope="col">Last updated</th>
+                <th scope="col"><span class="visually-hidden">Actions</span></th>
+              </tr>
+            </thead>
+            <tbody id="inventoryBody"></tbody>
+          </table>
+        </div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <span class="empty-visual" aria-hidden="true">🧺</span>
+          <h3 id="emptyTitle">No fruit found</h3>
+          <p id="emptyText">Try a different search or clear your filters.</p>
+          <button class="btn btn-secondary" type="button" id="emptyActionBtn">Clear filters</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <span>Fruitful · A little order for your fresh produce.</span>
+      <span id="footerCount">0 items tracked</span>
+    </footer>
+  </main>
+
+  <div class="modal-backdrop" id="fruitModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="fruitModalTitle">
+      <div class="modal-head">
+        <div>
+          <p class="modal-eyebrow">Inventory</p>
+          <h2 id="fruitModalTitle">Add a fruit</h2>
+        </div>
+        <button class="icon-btn modal-close" type="button" data-close-fruit aria-label="Close dialog">
+          <svg><use href="#icon-close"></use></svg>
+        </button>
+      </div>
+      <form id="fruitForm" novalidate>
+        <input type="hidden" id="fruitId">
+        <div class="form-grid">
+          <div class="field field-full">
+            <label for="fruitName">Fruit name</label>
+            <input type="text" id="fruitName" name="name" list="fruitSuggestions" maxlength="40" placeholder="e.g. Strawberries" autocomplete="off" required>
+            <datalist id="fruitSuggestions"></datalist>
+            <p class="field-hint">Start typing and we'll pick a matching icon and category.</p>
+            <p class="field-error" id="nameError" role="alert"></p>
+          </div>
+
+          <div class="field field-full">
+            <label>Icon</label>
+            <div class="emoji-picker" id="emojiPicker" role="group" aria-label="Choose a fruit icon"></div>
+          </div>
+
+          <div class="field">
+            <label for="fruitCategory">Category</label>
+            <select id="fruitCategory" name="category"></select>
+          </div>
+
+          <div class="field">
+            <label for="fruitUnit">Unit</label>
+            <select id="fruitUnit" name="unit">
+              <option value="pcs">Pieces (pcs)</option>
+              <option value="kg">Kilograms (kg)</option>
+              <option value="g">Grams (g)</option>
+              <option value="lb">Pounds (lb)</option>
+              <option value="boxes">Boxes</option>
+              <option value="bunches">Bunches</option>
+              <option value="packs">Packs</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="fruitQty">Quantity</label>
+            <input type="number" id="fruitQty" name="quantity" min="0" max="99999" step="any" inputmode="decimal" placeholder="e.g. 24" required>
+            <p class="field-error" id="qtyError" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="fruitThreshold">Low-stock alert at</label>
+            <input type="number" id="fruitThreshold" name="threshold" min="0" max="99999" step="any" inputmode="decimal" placeholder="e.g. 8" required>
+            <p class="field-error" id="thresholdError" role="alert"></p>
+          </div>
+
+          <div class="field field-full">
+            <label for="fruitNote">Note <span class="optional">(optional)</span></label>
+            <input type="text" id="fruitNote" name="note" maxlength="80" placeholder="e.g. Local farm pick, organic">
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" type="button" data-close-fruit>Cancel</button>
+          <button class="btn btn-primary" type="submit" id="fruitSubmitBtn">Add to inventory</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="confirmModal" hidden>
+    <div class="modal confirm-modal" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+      <span class="confirm-visual" id="confirmVisual" aria-hidden="true">🍎</span>
+      <h2 id="confirmTitle">Remove fruit?</h2>
+      <p id="confirmText">This will remove the fruit from your inventory.</p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" type="button" id="confirmCancelBtn">Cancel</button>
+        <button class="btn btn-danger" type="button" id="confirmOkBtn">Remove</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
