@@ -477,3 +477,111 @@ tr.just-added { animation: rowGlow 1.6s ease-out; }
 
 @keyframes toastIn { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @keyframes toastOut { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(6px); } }
+
+/* Compact desktop table */
+@media (max-width: 1240px) {
+  .inventory-table thead th { padding: 9px 9px; }
+  .inventory-table td { padding: 10px 9px; }
+  .inventory-table thead th:first-child, .inventory-table td:first-child { padding-left: 16px; }
+  .inventory-table thead th:last-child, .inventory-table td:last-child { padding-right: 16px; }
+  .fruit-emoji { width: 38px; height: 38px; font-size: 19px; }
+  .fruit-note { max-width: 160px; }
+  .row-action { width: 27px; height: 27px; }
+}
+
+@media (max-width: 1120px) {
+  .inventory-table thead th { padding: 10px 12px; }
+  .inventory-table td { padding: 11px 12px; }
+  .fruit-note { max-width: 220px; }
+}
+
+/* Card-style table on smaller screens */
+@media (max-width: 880px) {
+  .inventory-panel { padding: 18px 16px 0; }
+  .table-shell { margin: 0 -16px; }
+  .inventory-table { display: block; }
+  .inventory-table thead { display: none; }
+  .inventory-table tbody { display: flex; flex-direction: column; gap: 9px; padding: 12px; }
+  .inventory-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "fruit actions"
+      "qty status"
+      "updated updated";
+    gap: 10px 12px;
+    padding: 13px;
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    background: #fff;
+  }
+  .inventory-table tbody tr:hover { background: #fff; }
+  .inventory-table tbody tr:last-child { border-bottom: 1px solid var(--line); }
+  .inventory-table td { display: block; padding: 0 !important; border: 0; }
+  .cell-fruit { grid-area: fruit; }
+  .inventory-table .cell-category { display: none; }
+  .fruit-cat-inline { display: inline-flex; margin-top: 3px; }
+  .fruit-cat-inline .cat-dot { display: none; }
+  .fruit-note { max-width: none; white-space: normal; }
+  .cell-qty { grid-area: qty; align-self: end; }
+  .cell-qty::before {
+    content: "Quantity";
+    display: block;
+    margin-bottom: 2px;
+    color: var(--muted);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .inventory-table .cell-status { grid-area: status; display: flex; align-items: flex-end; justify-content: flex-end; }
+  .inventory-table .cell-updated {
+    grid-area: updated;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 8px !important;
+    border-top: 1px dashed var(--line);
+  }
+  .cell-updated::before { content: "Last updated"; color: var(--muted); font-size: 10px; }
+  .inventory-table .cell-actions { grid-area: actions; display: flex; justify-content: flex-end; }
+  .row-actions { gap: 1px; }
+  .empty-state { padding: 42px 20px 46px; }
+}
+
+@media (max-width: 560px) {
+  .toolbar { flex-wrap: wrap; }
+  .search-field { flex: 1 1 100%; }
+  .sort-field { width: 100%; justify-content: space-between; }
+  .sort-field select { flex: 1; text-align: left; }
+  .panel-head h2 { font-size: 23px; }
+  .modal { padding: 20px; border-radius: 20px; }
+  .form-grid { gap: 11px; }
+  .emoji-picker { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .toast-stack { left: 12px; right: 12px; bottom: 12px; align-items: stretch; }
+  .toast { width: 100%; max-width: none; }
+}
+
+@media (max-width: 420px) {
+  .inventory-panel { padding: 15px 13px 0; border-radius: 20px; }
+  .table-shell { margin: 0 -13px; }
+  .inventory-table tbody { padding: 10px; gap: 8px; }
+  .inventory-table tbody tr { padding: 12px; gap: 9px 8px; }
+  .fruit-emoji { width: 36px; height: 36px; font-size: 18px; }
+  .fruit-name { font-size: 12.5px; }
+  .row-action { width: 27px; height: 27px; }
+  .qty-btn { width: 24px; }
+  .qty-actions { margin-right: 2px; }
+  .modal-actions .btn { flex: 1; }
+  .confirm-modal .modal-actions .btn { flex: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
