@@ -1,14 +1,12 @@
 # Fruitful — Fruit Inventory
 
-A fresh, dependency-free fruit inventory tracker for the browser. Track what's on the shelf, catch low stock early, and keep every crate accounted for.
-
-Built with plain HTML, CSS, and JavaScript — no frameworks, no build step, no account needed.
+A small, fresh-looking inventory tracker for fruit stock. No frameworks, no build step, no account needed — just open it in a browser.
 
 ## Open the app
 
 **Easiest:** double-click `start.bat`, or open `index.html` directly in your browser.
 
-**Or serve it locally:**
+**Or serve it locally** (recommended if your browser limits local files):
 
 ```powershell
 cd C:\Users\RISHAV\fruit-inventory
@@ -17,19 +15,45 @@ python -m http.server 8000
 
 Then visit <http://localhost:8000>.
 
-## Publishing in 10 small parts
+## What it does
 
-This project is being shipped to GitHub one small, focused part per day for 10 days:
+- **Live overview** — total varieties plus in-stock, low-stock, and out-of-stock counts. Click any stat card to filter by that status.
+- **Add, edit & remove fruit** — name, emoji icon, category, quantity, unit, low-stock alert level, and an optional note.
+- **Smart fruit hints** — start typing a fruit name (e.g. "Pineapple", "Grapefruit") and the matching icon and category are picked for you.
+- **Quick quantity controls** — use the − / + buttons in each row. Going low or out of stock triggers a helpful notice; restocking back to healthy does too.
+- **Search, filter & sort** — search names, categories, and notes; filter by stock status, sidebar category, or category chips; sort by name, quantity, or recently updated.
+- **Undo a delete** — removing a fruit shows a confirmation, then an Undo option in the toast.
+- **Export CSV** — downloads the full inventory as a spreadsheet-friendly CSV file (opens in Excel, Google Sheets, etc.).
+- **Reset sample data** — restores the original 15 sample fruits at any time.
+- **Responsive** — works on desktop, tablet, and phone. The sidebar becomes a slide-out drawer on smaller screens.
+- **Accessible details** — keyboard-friendly dialogs with focus trapping, Escape to close, labelled icon buttons, and inline form validation.
 
-| Day | Date | Part | Status |
-| --- | --- | --- | --- |
-| 1 | Dec 22 | Project scaffold, launcher, and README | Done |
-| 2 | Dec 23 | Fruit catalog, icons, smart hints, and starter inventory | Planned |
-| 3 | Dec 24 | Persistent store, stock status helpers, and CSV builder | Planned |
-| 4 | Dec 25 | Page markup, sidebar, dialogs, and icon sprite | Planned |
-| 5 | Dec 26 | Design tokens, sidebar, header, buttons, and stat cards | Planned |
-| 6 | Dec 27 | Inventory panel, toolbar, category palette, table, and empty state | Planned |
-| 7 | Dec 28 | Inventory logic: stats, filters, CRUD, undo, export, and keyboard support | Planned |
-| 8 | Dec 29 | Form dialog, confirm prompt, and toast notification styles | Planned |
-| 9 | Dec 30 | Responsive layouts, mobile drawer, and card-style rows | Planned |
-| 10 | Dec 31 | Full documentation and usage guide | Planned |
+## Where is my data stored?
+
+Everything is saved in this browser's `localStorage` under the key `fruitful.inventory.v1`. That means:
+
+- Your inventory persists across refreshes and browser restarts on this device.
+- It is not synced between browsers, devices, or profiles.
+- Use **Export CSV** for a portable backup.
+- If the browser blocks local storage, the app still works for the current session and shows a warning.
+
+## Project structure
+
+```
+fruit-inventory/
+├─ index.html          # page markup, inline SVG icon sprite, dialogs
+├─ start.bat           # double-click launcher for Windows
+├─ css/
+│  ├─ base.css         # design tokens, layout, sidebar, header, stat cards
+│  └─ components.css   # inventory table/cards, toolbar, modals, toasts, responsiveness
+└─ js/
+   ├─ data.js          # categories, emoji list, fruit hints, seed inventory
+   ├─ store.js         # localStorage, validation/normalization, formatting, CSV builder
+   └─ app.js           # state, rendering, filters, dialogs, events
+```
+
+## Notes
+
+- Fonts are loaded from Google Fonts (Fraunces + DM Sans). Offline, the app falls back to Georgia and the system sans-serif — everything still works.
+- CSV export neutralizes cells that begin with spreadsheet formula characters (`=`, `+`, `-`, `@`).
+- Built with plain HTML, CSS, and JavaScript.
